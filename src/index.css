@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: #f9fafb;
+    color: #111827;
+    margin: 0;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+  }
+}
+
+/* Prevent text selection while dragging on the calendar */
+.calendar-grid {
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
