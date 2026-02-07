@@ -9,6 +9,7 @@ export default function WeekHeader({ days }) {
       {/* Empty space matching the hour labels width */}
       <div className="w-20 shrink-0" />
 
+      <div className="flex flex-1" style={{ minWidth: '420px' }}>
       {days.map((day) => {
         const isToday = isSameDay(day, today);
         return (
@@ -26,6 +27,7 @@ export default function WeekHeader({ days }) {
           </div>
         );
       })}
+      </div>
     </div>
   );
 }

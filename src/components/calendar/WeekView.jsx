@@ -1,4 +1,3 @@
-import { useState, useEffect } from 'react';
 import { getWeekDays } from '../../utils/timeUtils';
 import useUiStore from '../../stores/uiStore';
 import HourLabels from './HourLabels';
@@ -6,26 +5,6 @@ import WeekHeader from './WeekHeader';
 import TimeColumn from './TimeColumn';
 import { useDragSelect } from '../../hooks/useDragSelect';
 import { useBlockResize } from '../../hooks/useBlockResize';
-
-// Show fewer days on smaller screens
-function useVisibleDayCount() {
-  const [count, setCount] = useState(7);
-
-  useEffect(() => {
-    const update = () => {
-      const width = window.innerWidth;
-      if (width < 640) setCount(3);       // mobile: 3 days
-      else if (width < 1024) setCount(5); // tablet: 5 days
-      else setCount(7);                   // desktop: full week
-    };
-
-    update();
-    window.addEventListener('resize', update);
-    return () => window.removeEventListener('resize', update);
-  }, []);
-
-  return count;
-}
 
 export default function WeekView({
   blocks,
@@ -38,12 +17,9 @@ export default function WeekView({
 }) {
   const currentDate = useUiStore((s) => s.currentDate);
   const slotDuration = useUiStore((s) => s.slotDuration);
-  const visibleDayCount = useVisibleDayCount();
 
-  const allDays = getWeekDays(currentDate);
-  // On mobile, show a subset of days centered around the middle of the week
-  const startIdx = Math.max(0, Math.floor((7 - visibleDayCount) / 2));
-  const days = allDays.slice(startIdx, startIdx + visibleDayCount);
+  // Always show all 7 days - on mobile the container scrolls horizontally
+  const days = getWeekDays(currentDate);
 
   // Drag-to-select hook (only in creation mode)
   const { activeSelection, gridPointerHandlers } = useDragSelect({
@@ -81,6 +57,7 @@ export default function WeekView({
 
         <div
           className="flex flex-1 calendar-grid"
+          style={{ minWidth: '420px' }}
           {...combinedHandlers}
         >
           {days.map((day) => (
