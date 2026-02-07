@@ -27,9 +27,9 @@ export default function CalendarGrid({
         <TimezoneSelect compact />
       </div>
 
-      {/* Calendar body - scrollable */}
-      <div className="border border-gray-200 rounded-b-lg bg-white overflow-hidden">
-        <div className="overflow-y-auto overflow-x-auto" style={{ maxHeight: '520px' }}>
+      {/* Calendar body - scrollable both directions */}
+      <div className="border border-gray-200 rounded-b-lg bg-white">
+        <div className="overflow-x-auto overflow-y-auto" style={{ maxHeight: '520px' }}>
           {calendarView === 'week' ? (
             <WeekView
               blocks={blocks}
